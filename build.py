@@ -16,6 +16,7 @@ AREE = {a[0]: a for a in S["aree"]}
 MESI = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
 e = html.escape
 VERDETTI = {"vero": "Vero", "falso": "Falso", "dipende": "Dipende"}
+FOTO = (ROOT / "assets/autrice.jpg").exists()  # la foto di Marianna: basta metterla lì, il resto si adegua
 VER = __import__("time").strftime("%Y%m%d%H%M")  # cambia a ogni build: i browser riprendono CSS e JS nuovi
 
 
@@ -149,6 +150,21 @@ def box_newsletter():
             f'<p class="ok" data-nl-msg role="status" hidden></p></div>')
 
 
+def ritratto(classe, lato):
+    if FOTO:
+        return f'<img class="{classe}" src="{{r}}assets/autrice.jpg" alt="{e(S["autrice"])}" width="{lato}" height="{lato}" loading="lazy">'
+    return f'<span class="avatar {classe}">{e(S["autrice"][0])}</span>'
+
+
+def box_autrice():
+    num = f', n. {e(S["iscrizione"])}' if S.get("iscrizione") else ""
+    albo = f'<br>Iscritta all\'{e(S["ordine"])}{num}' if S.get("ordine") else ""
+    return (f'<aside class="box chi-scrive" aria-label="Chi scrive">{ritratto("chi-foto", 72)}'
+            f'<div><div class="eyebrow">Chi scrive</div><p><b>{e(S.get("nome_completo", S["autrice"]))}</b>, {e(S["qualifica"])}{albo}</p>'
+            f'<p>Ogni giorno al banco rispondo a domande su cibo, integratori e farmaci. Qui lo faccio con calma e con le fonti.</p>'
+            f'<a href="{{r}}chi-sono/">Chi sono</a></div></aside>')
+
+
 def avvertenza():
     return ('<div class="avvertenza" role="note"><b>Avvertenza</b>Questo articolo ha scopo informativo e non sostituisce '
             'il parere del medico. Non contiene diagnosi, diete personalizzate o dosaggi. Per un piano su misura rivolgiti '
@@ -182,12 +198,13 @@ def articolo(p, posts):
         <div class="tags">{fmt_badge(p['fmt'])}<span class="eyebrow">{e(AREE[p['area']][1])}</span></div>
         {timbro}<h1>{p['title']}</h1>
         <p class="sub">{p['sub']}</p>
-        <div class="byline"><span class="avatar">{e(S['autrice'][0])}</span><span><b>{e(S['autrice'])}</b>, {e(S['qualifica'])}<br>Pubblicato il {data_it(p['date'])}{upd} · {p['min']} min<br>Fonti controllate il {data_it(p['controllato'])}</span></div>
+        <div class="byline">{ritratto("", 36)}<span><b>{e(S['autrice'])}</b>, {e(S['qualifica'])}<br>Pubblicato il {data_it(p['date'])}{upd} · {p['min']} min<br>Fonti controllate il {data_it(p['controllato'])}</span></div>
       </header>
       <div class="post-cover" data-cover="{p['cover']}"></div>
       <div class="prose">
 {body}
 {avvertenza()}
+{box_autrice()}
         <div class="share"><span>Condividi:</span><button class="chip" type="button" data-share>Copia link</button><span class="ok" data-share-ok hidden></span></div>
       </div>
     </article>
@@ -199,7 +216,7 @@ def articolo(p, posts):
 </section>"""
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": re.sub("<[^>]+>", "", p["title"]),
           "datePublished": p["date"], "dateModified": p["updated"], "inLanguage": "it",
-          "author": {"@type": "Person", "name": S["autrice"], "jobTitle": "Farmacista"}}
+          "author": {"@type": "Person", "name": S.get("nome_completo", S["autrice"]), "jobTitle": "Farmacista", "url": S["base_url"] + "chi-sono/"}}
     head = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
     return pagina(f"articoli/{p['slug']}/index.html", re.sub("<[^>]+>", "", p["title"]), p["excerpt"], corpo,
                   nav="articoli", og_type="article", extra_head=head)
@@ -298,7 +315,7 @@ def chi_sono(posts):
     corpo = f"""<section class="wrap">
   <div class="about">
     <div class="portrait">
-      <svg viewBox="0 0 120 120" width="60%" aria-hidden="true"><circle cx="60" cy="44" r="22" fill="var(--accent)" opacity=".85"/><path d="M20 112c4-26 20-40 40-40s36 14 40 40" fill="var(--accent)" opacity=".55"/></svg>
+      {ritratto("ritratto", 480) if FOTO else '<svg viewBox="0 0 120 120" width="60%" aria-hidden="true"><circle cx="60" cy="44" r="22" fill="var(--accent)" opacity=".85"/><path d="M20 112c4-26 20-40 40-40s36 14 40 40" fill="var(--accent)" opacity=".55"/></svg>'}
     </div>
     <div>
       <div class="eyebrow">Chi sono</div>
