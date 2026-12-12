@@ -352,6 +352,9 @@ def main():
     pagina("404.html", "Pagina non trovata", "Pagina non trovata.",
            f'<section class="wrap"><h1>Pagina non trovata</h1><p><a class="btn" href="{S['base_url'] or '/'}">Torna alla home</a></p></section>')
     (OUT / ".nojekyll").write_text("")
+    host = re.sub(r"^https?://|/.*$", "", S["base_url"])
+    if host and not host.endswith("github.io"):
+        (OUT / "CNAME").write_text(host + "\n")  # senza questo file GitHub Pages perde il dominio a ogni build
     if S["base_url"]:
         (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                          + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf8")
