@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lafarmacistaatavola.github.io/lafarmacistaatavola_blog/sitemap.xml

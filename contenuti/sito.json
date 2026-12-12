@@ -1,0 +1,28 @@
+{
+ "titolo": "La Farmacista a Tavola",
+ "handle": "@la_farmacista_a_tavola",
+ "descrizione": "Cibo, farmaci e falsi miti spiegati dal banco della farmacia. Un articolo ogni due giorni, con fonti verificate.",
+ "base_url": "https://lafarmacistaatavola.github.io/lafarmacistaatavola_blog/",
+ "email": "lafarmacistaatavola@gmail.com",
+ "instagram": "https://www.instagram.com/la_farmacista_a_tavola/",
+ "autrice": "Marianna",
+ "qualifica": "farmacista iscritta all'albo",
+ "newsletter_action": "https://b6cbc730.sibforms.com/serve/MUIFANVtx2USNFV1MWWZgvdfOYxroSS9X9x1KzNcRUPio5VFB84kJmrM8KlUan2M9QrZSFEqz5OPHUuH2kRpWCWHqB-9pZlVweT5gIlZ_IW0ypSy_2I_5Lnc6rNWsGbmzBUTq6arF4YeviFlo4poJmH2yZ40lS4rkt3STvHZvFa26lwSQpPhrw-UbGPZI254jalqc3rBrkQUITWKRg==",
+ "aree": [
+  [1, "Ruolo del farmacista", "Cosa chiedere al banco"], [2, "Chi fa cosa", "Dietologo, nutrizionista, dietista"],
+  [3, "Cibo e farmaci", "Interazioni da conoscere"], [4, "Integratori", "Quando servono e quando no"],
+  [5, "Falsi miti", "Le credenze più diffuse"], [6, "Diete di moda", "Cosa dicono gli studi"],
+  [7, "Glutine e lattosio", "Diagnosi e differenze"], [8, "Etichette", "Leggerle in fretta e bene"],
+  [9, "Gravidanza", "Prima, durante, allattamento"], [10, "Bambini", "Merende, scuola, esempio a tavola"],
+  [11, "Over 65", "Sete, appetito, muscoli"], [12, "Patologie croniche", "Diabete, pressione, reflusso"],
+  [13, "Sport", "Proteine, sali, integratori"], [14, "Intestino", "Fibre, probiotici, gonfiore"],
+  [15, "Stagionalità", "Il mese a tavola"], [16, "Rapporto sano con il cibo", "Senza rigidità"]
+ ],
+ "formati": {
+  "appro": ["Approfondimento", "800–1000 parole. Temi complessi: spiegazione, dati, miti, cosa fare."],
+  "confronto": ["Confronto", "600–800 parole. Due o tre cose da distinguere, con una tabella."],
+  "guida": ["Guida pratica", "500–700 parole. Passi numerati e una lista di controllo."],
+  "vero": ["È vero che…?", "400–600 parole. Un mito: vero, falso o dipende, e perché."],
+  "banco": ["La domanda dal banco", "300–500 parole. Una domanda vera dei clienti e la risposta."]
+ }
+}
