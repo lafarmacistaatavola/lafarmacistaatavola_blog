@@ -111,7 +111,7 @@ def pagina(path, titolo, descr, corpo, nav="", og_type="website", extra_head="")
     </div>
     <div>
       <h5>Sezioni</h5>
-      <p><a href="{r}articoli/">Articoli</a><br><a href="{r}argomenti/">Argomenti</a><br><a href="{r}chi-sono/">Chi sono</a></p>
+      <p><a href="{r}articoli/">Articoli</a><br><a href="{r}argomenti/">Argomenti</a><br><a href="{r}chi-sono/">Chi sono</a>{f'<br><a href="{r}domande/">Fai una domanda</a>' if S.get("domande_action") else ""}</p>
     </div>
     <div>
       <h5>Contatti</h5>
@@ -330,7 +330,10 @@ def argomenti(posts):
 
 def chi_sono(posts):
     manifesto = next((p for p in posts if p.get("pinned")), None)
-    btn = f'<p style="margin:0 0 18px"><a class="btn ghost" href="{{r}}articoli/{manifesto["slug"]}/">Perché ho aperto questo blog</a></p>' if manifesto else ""
+    btn = f'<a class="btn ghost" href="{{r}}articoli/{manifesto["slug"]}/">Perché ho aperto questo blog</a> ' if manifesto else ""
+    if S.get("domande_action"):
+        btn += '<a class="btn" href="{r}domande/">Fai una domanda</a>'
+    btn = f'<p style="margin:0 0 18px;display:flex;gap:8px;flex-wrap:wrap">{btn}</p>' if btn else ""
     corpo = f"""<section class="wrap">
   <div class="about">
     <div class="portrait">
@@ -350,6 +353,54 @@ def chi_sono(posts):
     return pagina("chi-sono/index.html", "Chi sono", f"{S['autrice']}, {S['qualifica']}: chi scrive questo blog.", corpo, nav="chi-sono")
 
 
+def domande():
+    # Modulo Forminit: arriva una mail a Marianna con reply-to = chi scrive; spento finché "domande_action" è vuoto
+    corpo = f"""<section class="wrap"><div class="prose page-legal">
+<div class="eyebrow">La domanda dal banco</div>
+<h1>Fai una domanda</h1>
+<p>Hai un dubbio su cibo, integratori, etichette o su come un alimento va d'accordo con i farmaci? Scrivimi: ti rispondo per email, di solito entro qualche giorno.</p>
+<ul>
+<li><b>Niente dati personali sulla salute:</b> non scrivere diagnosi, esami o i farmaci che prendi. Fai la domanda in modo generale.</li>
+<li>La mia risposta è un'<b>informazione generale</b>, non una consulenza, una diagnosi o una dieta. Per il tuo caso ci sono il medico e il farmacista di fiducia.</li>
+<li>Se me lo permetti, la domanda può diventare un articolo, <b>riscritta e senza nulla che ti renda riconoscibile</b>.</li>
+</ul>
+<form class="domanda box" method="post" enctype="multipart/form-data" action="{e(S['domande_action'])}">
+<label for="d-nome">Nome</label>
+<input id="d-nome" name="fi-sender-firstName" type="text" autocomplete="given-name" required>
+<label for="d-email">Email (per risponderti)</label>
+<input id="d-email" name="fi-sender-email" type="email" autocomplete="email" required>
+<label for="d-testo">La tua domanda</label>
+<textarea id="d-testo" name="fi-text-domanda" rows="6" maxlength="2000" required></textarea>
+<input type="text" name="_gotcha" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<label class="consenso"><input type="checkbox" required> <span>Ho almeno 14 anni e ho letto l'<a href="{{r}}privacy/#domande">informativa privacy</a>.</span></label>
+<label class="consenso"><input type="checkbox" name="fi-checkbox-pubblicazione" value="yes"> <span>Facoltativo: acconsento che la mia domanda sia pubblicata sul blog, riscritta e in forma anonima.</span></label>
+<button class="btn" type="submit">Invia la domanda</button>
+</form>
+</div></section>"""
+    grazie = """<section class="wrap"><div class="prose page-legal">
+<h1>Grazie, domanda ricevuta</h1>
+<p>Ti rispondo all'email che hai indicato, di solito entro qualche giorno. Controlla anche la cartella spam.</p>
+<p><a class="btn" href="{r}articoli/">Intanto, leggi gli articoli</a></p>
+</div></section>"""
+    pagina("domande/grazie/index.html", "Domanda ricevuta", "Grazie per la tua domanda.", grazie)
+    return pagina("domande/index.html", "Fai una domanda", "Fai una domanda alla farmacista su cibo, integratori e farmaci: rispondo per email.", corpo)
+
+
+def domande_privacy():
+    if not S.get("domande_action"):
+        return ""
+    return ("<h2 id=\"domande\">Domande dal sito</h2><p>Se usi il modulo «Fai una domanda», uso il tuo nome, la tua email e il testo "
+            "solo per risponderti (base giuridica: la tua richiesta). Non inserire dati sulla tua salute. "
+            "Pubblico una domanda sul blog solo se hai spuntato la casella apposita (base giuridica: il tuo consenso, revocabile "
+            "quando vuoi), riscritta e senza nome né dettagli che ti rendano riconoscibile. Conservo le domande per il tempo "
+            "necessario a rispondere e comunque non oltre 12 mesi.</p>"
+            "<p>Il modulo è gestito da Forminit (UXPLUS LTD, Regno Unito), che tratta i dati per conto della titolare come "
+            "responsabile del trattamento, su server Amazon Web Services nell'Unione europea (Irlanda). Il Regno Unito è "
+            "riconosciuto dalla Commissione europea come Paese con protezione adeguata dei dati. La notifica della domanda "
+            "arriva nella casella Gmail del blog. Informativa di Forminit: "
+            "<a href=\"https://forminit.com/privacy-policy\" rel=\"noopener\">Forminit Privacy Policy</a>.</p>\n")
+
+
 def privacy():
     nl = ("<h2>Newsletter</h2><p>Se ti iscrivi, il tuo indirizzo email viene usato solo per inviarti i nuovi articoli. "
           "La base giuridica è il tuo consenso, che dai spuntando la casella del modulo e confermando l'iscrizione "
@@ -366,14 +417,14 @@ def privacy():
 <p>I caratteri tipografici sono salvati sul sito stesso: la pagina non chiama servizi esterni come Google Fonts.</p>
 <h2>Dati di navigazione</h2>
 <p>Il sito è ospitato da GitHub Pages (GitHub, Inc., Stati Uniti). Come ogni server web, registra per motivi di sicurezza dati tecnici come l'indirizzo IP di chi visita (base giuridica: legittimo interesse alla sicurezza del sito). La titolare non riceve né usa questi dati. GitHub aderisce all'EU-U.S. Data Privacy Framework. Informativa di GitHub: <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.</p>
-{stat_privacy()}<h2>Email</h2>
+{stat_privacy()}{domande_privacy()}<h2>Email</h2>
 <p>Se scrivi all'indirizzo del blog, uso il tuo nome, la tua email e quello che scrivi solo per risponderti (base giuridica: la tua richiesta). Conservo i messaggi per il tempo necessario a rispondere e comunque non oltre 12 mesi. La casella di posta è gestita con Gmail (Google). Non scrivermi dati sulla tua salute: per quelli rivolgiti al tuo medico o in farmacia.</p>
 {nl}
 <h2>Cosa non faccio</h2>
 <p>Non vendo né cedo dati, non faccio profilazione e non uso i tuoi dati per pubblicità.</p>
 <h2>I tuoi diritti</h2>
 <p>Puoi chiedere in ogni momento di accedere ai tuoi dati, correggerli o cancellarli, limitarne l'uso, opporti o riceverli in un formato leggibile (articoli 15-22 del Regolamento UE 2016/679), scrivendo all'indirizzo sopra: rispondo entro un mese. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>
-<p class="meta">Ultimo aggiornamento: 12 dicembre 2026</p>
+<p class="meta">Ultimo aggiornamento: {"13" if S.get("domande_action") else "12"} dicembre 2026</p>
 </div></section>"""
     return pagina("privacy/index.html", "Privacy e cookie", "Informativa privacy e cookie del blog.", corpo)
 
@@ -385,6 +436,8 @@ def main():
     shutil.copytree(ROOT / "assets", OUT / "assets")
     urls = [home(posts), archivio(posts), argomenti(posts), chi_sono(posts), privacy()]
     urls += [articolo(p, posts) for p in posts]
+    if S.get("domande_action"):
+        urls.append(domande())
     pagina("404.html", "Pagina non trovata", "Pagina non trovata.",
            f'<section class="wrap"><h1>Pagina non trovata</h1><p><a class="btn" href="{S['base_url'] or '/'}">Torna alla home</a></p></section>')
     (OUT / ".nojekyll").write_text("")
