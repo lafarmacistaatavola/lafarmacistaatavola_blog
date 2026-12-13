@@ -122,7 +122,7 @@ def pagina(path, titolo, descr, corpo, nav="", og_type="website", extra_head="")
   </div>
 </footer>
 <script src="{r}assets/site.js?v={VER}" defer></script>
-</body>
+{statistiche()}</body>
 </html>
 """
     dest = OUT / path
@@ -163,6 +163,25 @@ def box_autrice():
             f'<div><div class="eyebrow">Chi scrive</div><p><b>{e(S.get("nome_completo", S["autrice"]))}</b>, {e(S["qualifica"])}{albo}</p>'
             f'<p>Ogni giorno al banco rispondo a domande su cibo, integratori e farmaci. Qui lo faccio con calma e con le fonti.</p>'
             f'<a href="{{r}}chi-sono/">Chi sono</a></div></aside>')
+
+
+def statistiche():
+    # GoatCounter: statistiche senza cookie; spento finché "goatcounter" in sito.json è vuoto
+    if not S.get("goatcounter"):
+        return ""
+    return f'<script data-goatcounter="https://{e(S["goatcounter"])}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n'
+
+
+def stat_privacy():
+    if not S.get("goatcounter"):
+        return ""
+    return ("<h2>Statistiche delle visite</h2><p>Per sapere quante persone leggono il blog e quali articoli interessano di più "
+            "uso GoatCounter, un servizio di statistica che non usa cookie e non salva nulla sul tuo dispositivo. "
+            "Conta le visite in forma aggregata: pagina vista, sito di provenienza, tipo di browser e di dispositivo, "
+            "larghezza dello schermo, lingua e Paese. Non conserva il tuo indirizzo IP e non può riconoscerti né seguirti "
+            "su altri siti (base giuridica: legittimo interesse a capire quali contenuti sono utili). "
+            "Il servizio è gestito da Martin Tournoij (Irlanda) su server nell'Unione europea (Finlandia e Germania) e non cede dati a terzi. "
+            "Informativa di GoatCounter: <a href=\"https://www.goatcounter.com/help/privacy\" rel=\"noopener\">GoatCounter Privacy policy</a>.</p>\n")
 
 
 def avvertenza():
@@ -343,11 +362,11 @@ def privacy():
 <h1>Privacy e cookie</h1>
 <p><b>Titolare del trattamento:</b> Marianna Armonici, contattabile a <a href="mailto:{S['email']}">{S['email']}</a>.</p>
 <h2>Cookie</h2>
-<p>Questo sito non usa cookie, né tecnici né di profilazione, e non usa strumenti di statistica o di pubblicità. Per questo non trovi un banner dei cookie.</p>
+<p>Questo sito non usa cookie, né tecnici né di profilazione, e non usa strumenti di pubblicità{" né di statistica" if not S.get("goatcounter") else ""}. Per questo non trovi un banner dei cookie.</p>
 <p>I caratteri tipografici sono salvati sul sito stesso: la pagina non chiama servizi esterni come Google Fonts.</p>
 <h2>Dati di navigazione</h2>
 <p>Il sito è ospitato da GitHub Pages (GitHub, Inc., Stati Uniti). Come ogni server web, registra per motivi di sicurezza dati tecnici come l'indirizzo IP di chi visita (base giuridica: legittimo interesse alla sicurezza del sito). La titolare non riceve né usa questi dati. GitHub aderisce all'EU-U.S. Data Privacy Framework. Informativa di GitHub: <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.</p>
-<h2>Email</h2>
+{stat_privacy()}<h2>Email</h2>
 <p>Se scrivi all'indirizzo del blog, uso il tuo nome, la tua email e quello che scrivi solo per risponderti (base giuridica: la tua richiesta). Conservo i messaggi per il tempo necessario a rispondere e comunque non oltre 12 mesi. La casella di posta è gestita con Gmail (Google). Non scrivermi dati sulla tua salute: per quelli rivolgiti al tuo medico o in farmacia.</p>
 {nl}
 <h2>Cosa non faccio</h2>
