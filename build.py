@@ -134,9 +134,9 @@ def pagina(path, titolo, descr, corpo, nav="", og_type="website", extra_head="")
 def box_newsletter():
     if not S["newsletter_action"]:
         # shortcut: nessun servizio newsletter collegato; quando c'è, metti l'indirizzo del modulo in sito.json
-        return ('<div class="box"><h3>Un articolo nuovo ogni due giorni</h3>'
+        return ('<div class="box"><h3>Due articoli nuovi a settimana</h3>'
                 '<p>La newsletter arriva presto. Intanto trovi ogni articolo qui e un riassunto su Instagram.</p></div>')
-    return (f'<div class="box"><h3>Un articolo nuovo ogni due giorni</h3>'
+    return (f'<div class="box"><h3>Due articoli nuovi a settimana</h3>'
             f'<p>Lascia la tua email e ricevi i nuovi articoli. Niente pubblicità, niente prodotti.</p>'
             f'<form class="nl" method="post" action="{e(S["newsletter_action"])}">'
             f'<label for="nl-email" style="position:absolute;left:-9999px">Email</label>'
@@ -252,7 +252,7 @@ def home(posts):
     <div>
       <div class="eyebrow">Nutrizione spiegata dal banco della farmacia</div>
       <h1>Cibo, farmaci e falsi miti, spiegati con calma.</h1>
-      <p>Ogni due giorni un articolo su quello che le persone mi chiedono davvero in farmacia. Fonti verificate, parole semplici, e quando serve un consiglio chiaro: parlane con lo specialista.</p>
+      <p>Il martedì e il sabato un articolo su quello che le persone mi chiedono davvero in farmacia. Fonti verificate, parole semplici, e quando serve un consiglio chiaro: parlane con lo specialista.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn" href="{{r}}articoli/{top['slug']}/">Leggi l'ultimo articolo</a>
         <a class="btn ghost" href="{{r}}argomenti/">Esplora gli argomenti</a>
